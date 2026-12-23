@@ -81,6 +81,14 @@ Handles both the (DISPLAY . PLIST) and (DISPLAY PLIST) forms."
     (should (equal (plist-get attrs :background) "#0a0c10"))
     (should (equal (plist-get attrs :foreground) "#bfbdb6"))))
 
+(ert-deftest ayu-modern-dark-test-region-face ()
+  "The region stands out and keeps low-contrast text readable."
+  (ayu-modern-dark-test--reload)
+  (let ((attrs (ayu-modern-dark-test--attrs
+                (alist-get 'region (ayu-modern-dark-test--face-settings)))))
+    (should (equal (plist-get attrs :background) "#1a3e70"))
+    (should (equal (plist-get attrs :distant-foreground) "#bfbdb6"))))
+
 (ert-deftest ayu-modern-dark-test-colours-valid ()
   "Every colour in every face is a lowercase #rrggbb string."
   (ayu-modern-dark-test--reload)
@@ -102,7 +110,8 @@ Handles both the (DISPLAY . PLIST) and (DISPLAY PLIST) forms."
 (ert-deftest ayu-modern-dark-test-face-specs-valid ()
   "Every face spec uses known attributes only."
   (ayu-modern-dark-test--reload)
-  (let ((known (append '(:inherit :extend) (mapcar #'car face-attribute-name-alist))))
+  (let ((known (append '(:inherit :extend :distant-foreground)
+                       (mapcar #'car face-attribute-name-alist))))
     (dolist (entry (ayu-modern-dark-test--face-settings))
       (cl-loop for (key _val) on (ayu-modern-dark-test--attrs (cdr entry))
                by #'cddr

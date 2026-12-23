@@ -143,6 +143,9 @@ palette colours.  Otherwise a palette colour name or a hex string."
 
        ;; Alpha colours, flattened.
        (selection      (funcall blend "#3388ff" bg 0.25))
+       ;; Stronger than upstream's 0.25, which is barely visible on our
+       ;; darker background.
+       (region-bg      (funcall blend "#3388ff" bg 0.4))
        (selection-dim  (funcall blend "#80b5ff" bg 0.15))
        (ui-selection   (funcall blend "#475266" bg 0.45))
        (find-match     "#4c4126")
@@ -176,7 +179,8 @@ palette colours.  Otherwise a palette colour name or a hex string."
    ;;;; Basics
    `(default ((,class (:foreground ,fg :background ,bg))))
    `(cursor ((,class (:background ,accent))))
-   `(region ((,class (:background ,selection :extend t))))
+   ;; The distant foreground keeps comments readable while selected.
+   `(region ((,class (:background ,region-bg :distant-foreground ,fg :extend t))))
    `(secondary-selection ((,class (:background ,selection-dim :extend t))))
    `(hl-line ((,class (:background ,bg-line :extend t))))
    `(highlight ((,class (:background ,ui-selection))))
